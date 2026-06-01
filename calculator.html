@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: #dad495;
+        }
+
+        .calculator {
+            height: auto;
+            width: 500px;
+            background-color: #93c5b0;
+            text-align: left;
+            border-radius: 30px;
+            padding: 5px;
+            margin: 70px auto;
+            animation: slide-in 2s 1;
+        }
+
+        @keyframes slide-in {
+            from {
+                transform: translateX(100%);
+                /* Starting style (0%) */
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 0.5;
+                /* Intermediate style (50%) */
+            }
+
+            to {
+                transform: translateX(0);
+                /* Ending style (100%) */
+                opacity: 1;
+            }
+
+        }
+
+        h1 {
+            text-align: center;
+            color: #668387;
+        }
+
+        .calculator p input {
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            margin: 10px;
+            height: 30px;
+            width: 250px;
+        }
+
+        #no1 {
+            margin-left: 25px;
+        }
+
+        button {
+
+            height: 40px;
+            width: 80px;
+            margin: 5px;
+            border: none;
+            border-radius: 15px;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            transition: all 1s;
+        }
+        .btn{
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+
+        }
+        #ans {
+            font-size: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="calculator">
+        <h1>CALCULATOR</h1>
+        <p class="input">ENTER FIRST VALUE:- <input type="text" placeholder="ENTER FIRST VALUE" id="no1"></p>
+        <p class="input">ENTER SECOND VALUE:-<input type="text" placeholder="ENTER SECOND VALUE" id="no2"></p>
+        <div class="btn">
+            <button onclick="sum()">SUM</button>
+            <button onclick="mul()">MUL</button>
+            <button onclick="div()">DIV</button>
+            <button onclick="sub()">SUB</button>
+            <button onclick="mod()">MOD</button>
+        </div>
+        <p id="ans"></p>
+    </div>
+    <script>
+        function sum() {
+            let no1 = document.getElementById("no1").value
+            let no2 = document.getElementById("no2").value
+            if (!no1 || !no2) {
+                alert("PLZ ENTER NUMBER");
+            }
+            else {
+                if (!isNaN(no1) && !isNaN(no2)) {
+                    let ans = parseInt(no1) + parseInt(no2);
+                    document.getElementById("ans").textContent = "ADDITION IS: " + ans;
+                }
+                else {
+                    alert("only number allowed");
+                }
+            }
+        }
+        function mul() {
+            let no1 = document.getElementById("no1").value
+            let no2 = document.getElementById("no2").value
+            if (!no1 || !no2) {
+                alert("PLZ ENTER NUMBER");
+            }
+            else {
+                if (!isNaN(no1) && !isNaN(no2)) {
+                    let ans = parseInt(no1) * parseInt(no2);
+                    document.getElementById("ans").textContent = "MULTIPLICATION IS : " + ans;
+                }
+                else {
+                    alert("only number allowed");
+                }
+            }
+        }
+        function div() {
+            let no1 = document.getElementById("no1").value
+            let no2 = document.getElementById("no2").value
+            if (!no1 || !no2) {
+                alert("PLZ ENTER NUMBER");
+            }
+            else {
+                if (!isNaN(no1) && !isNaN(no2)) {
+                    let ans = parseInt(no1) / parseInt(no2);
+                    document.getElementById("ans").textContent = "DIVISION IS : " + ans;
+                }
+                else {
+                    alert("only number allowed");
+                }
+            }
+        }
+        function sub() {
+            let no1 = document.getElementById("no1").value
+            let no2 = document.getElementById("no2").value
+            if (!no1 || !no2) {
+                alert("PLZ ENTER NUMBER");
+            }
+            else {
+                if (!isNaN(no1) && !isNaN(no2)) {
+                    let ans = parseInt(no1) - parseInt(no2);
+                    document.getElementById("ans").textContent = "SUBRACTION IS : " + ans;
+                }
+                else {
+                    alert("only number allowed");
+                }
+            }
+        }
+        function mod() {
+            let no1 = document.getElementById("no1").value
+            let no2 = document.getElementById("no2").value
+            if (!no1 || !no2) {
+                alert("PLZ ENTER NUMBER");
+            }
+            else {
+                if (!isNaN(no1) && !isNaN(no2)) {
+                    let ans = parseInt(no1) % parseInt(no2);
+                    document.getElementById("ans").textContent = "MODULO IS : " + ans;
+                }
+                else {
+                    alert("only number allowed");
+                }
+            }
+        } 
+    </script>
+</body>
+
+</html>
